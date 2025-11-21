@@ -7,7 +7,7 @@ export class PonenteService {
   private ponentes: any[] = [];
 
   private generateId() {
-    return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;}
+  return Math.random().toString(36).substr(2, 9);}
   createPonente(dto: CreatePonenteDto) {
     const { email, tipoPonente } = dto;
 
@@ -45,7 +45,7 @@ export class PonenteService {
     const ponente = this.ponentes.find((p) => p.id === id);
     if (!ponente) throw new NotFoundException('Ponente no encontrado');
 
-    const eventoSvc = (globalThis as any).EventoServiceInstance;
+    const eventoSvc = (globalThis as any);
     if (eventoSvc) {
       const eventos = eventoSvc.findEventosByPonenteId(id);
       if (eventos && eventos.length > 0) {
