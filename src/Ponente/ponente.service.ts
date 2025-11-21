@@ -34,6 +34,7 @@ export class PonenteService {
     this.ponentes.push(created);
     return created;
 }
+
   findPonenteById(id: string) {
     const p = this.ponentes.find((x) => x.id === id);
     if (!p) throw new NotFoundException('Ponente no encontrado');
